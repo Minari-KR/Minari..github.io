@@ -1,9 +1,11 @@
 /* Neo-brutalist look from the user's reference (D:\06_GPT_생성물\이미지\2026-12-01_DevGameSite_레퍼런스\ref.png):
-   cream panel, 3-4px black borders, hard black offset shadows, folder cards with a coloured tab. */
+   cream panel, 3-4px black borders, hard black offset shadows, folder cards with a coloured tab.
+   Spacing and type follow the better-typography skill (jakubkrehel/skills) and Vercel's web interface guidelines:
+   one 4px-based spacing scale, one type scale by role, unitless line-heights, negative tracking only at 24px and up. */
 :root {
   --ink: #111111;
   --paper: #fbf8f2;
-  --muted: #5b5b5b;
+  --muted: #555555;
   --yellow: #ffd21f;
   --pink: #f2577a;
   --purple: #7f6bf2;
@@ -12,89 +14,125 @@
   --sand: #fcdc8a;
   --line: 3px solid var(--ink);
   --font: Pretendard, "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+
+  /* spacing scale (4px base) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  /* type scale by role: size / line-height / weight / tracking */
+  --t-display: clamp(2.5rem, 7vw, 3.5rem);
+  --t-h2: 1.5rem;
+  --t-title: 1.25rem;
+  --t-body: 1.0625rem;
+  --t-meta: 0.9375rem;
+  --t-chip: 0.875rem;
+  --tab-h: 26px;
+  --card-pad: var(--s4);
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 body {
   margin: 0;
   min-height: 100vh;
   background: var(--yellow);
   color: var(--ink);
-  font: 500 17px/1.45 var(--font);
+  font: 500 var(--t-body)/1.55 var(--font);
   overflow-x: hidden;
 }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 /* Background shapes (PC only): pink circle top-left, purple slab bottom-right. */
 .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
 .bg-circle { position: absolute; left: -12vw; top: 12vh; width: 40vw; height: 40vw; max-width: 520px; max-height: 520px; border-radius: 50%; background: var(--pink); }
 .bg-slab { position: absolute; right: 0; bottom: 0; width: 62vw; height: 55vh; background: var(--purple); clip-path: polygon(0 28%, 100% 0, 100% 100%, 0 100%); }
 
-/* The panel: a phone-like card on PC, the whole screen on a phone. */
+/* The panel: a phone-like card on PC, the whole screen on a phone. Everything inside shares one left edge. */
 .app {
   position: relative;
-  width: min(620px, calc(100% - 48px));
-  margin: 56px auto 72px;
-  padding: 36px 32px 28px;
+  width: min(640px, calc(100% - 48px));
+  margin: var(--s7) auto 72px;
+  padding: 40px 40px var(--s7);
   background: var(--paper);
   border: 4px solid var(--ink);
   border-radius: 44px;
   box-shadow: 18px 18px 0 var(--ink);
 }
 
-.top { display: flex; align-items: center; gap: 12px; }
+/* Header: logo square + site name on one centre line. */
+.top { display: flex; align-items: center; gap: var(--s3); }
 .mark {
-  display: grid; place-items: center;
-  width: 52px; height: 52px;
+  display: grid; place-items: center; flex: none;
+  width: 48px; height: 48px;
   background: var(--paper);
   border: var(--line); border-radius: 12px;
   box-shadow: 4px 4px 0 var(--ink);
-  font-weight: 900; font-size: 26px;
+  font-weight: 900; font-size: 1.5rem; line-height: 1;
 }
-.who { font-weight: 800; font-size: 17px; }
+.who { font-weight: 800; font-size: 1rem; line-height: 1.2; }
 
-.hero { margin: 34px 0 10px; font-size: clamp(40px, 9vw, 60px); line-height: 1.04; font-weight: 900; letter-spacing: -0.02em; }
-.lead { margin: 0 0 22px; color: var(--muted); font-size: 17px; }
+/* Hero: display line, then a short lead held to a readable measure. */
+.hero {
+  margin: var(--s7) 0 var(--s3);
+  font-size: var(--t-display); line-height: 1.05; font-weight: 900; letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.lead { margin: 0 0 var(--s6); max-width: 34em; color: var(--muted); font-size: var(--t-body); line-height: 1.55; text-wrap: pretty; word-break: keep-all; }
 
-/* Search row: input box + yellow square, like the reference's "paste link" row. */
-.search { display: flex; gap: 12px; margin-bottom: 30px; }
+/* Search row: input box + yellow square, same height, like the reference's "paste link" row. */
+.search { display: flex; gap: var(--s3); margin-bottom: var(--s7); }
 .field {
-  flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
-  min-height: 60px; padding: 0 18px;
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--s3);
+  height: 56px; padding: 0 var(--s4);
   background: #fff; border: var(--line); border-radius: 12px;
   box-shadow: 5px 6px 0 var(--ink);
 }
-.hash { font-weight: 900; font-size: 24px; }
-.field input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 600 18px var(--font); color: var(--ink); }
+.hash { font-weight: 900; font-size: 1.375rem; line-height: 1; }
+.field input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 600 1.0625rem/1.2 var(--font); color: var(--ink); } /* >= 16px: iOS does not zoom */
+.field input::placeholder { color: #8a8a8a; }
 .field:focus-within { outline: 3px solid var(--purple); outline-offset: 3px; }
 .go {
-  display: grid; place-items: center;
-  width: 60px; min-height: 60px;
+  display: grid; place-items: center; flex: none;
+  width: 56px; height: 56px;
   background: var(--yellow); border: var(--line); border-radius: 12px;
   box-shadow: 5px 6px 0 var(--ink);
   padding: 0; cursor: pointer; color: inherit;
 }
 .go:active { transform: translate(4px, 5px); box-shadow: 1px 1px 0 var(--ink); }
 .go:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
-.go svg { width: 30px; height: 30px; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+.go svg { width: 26px; height: 26px; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
 
-.section { margin: 0 0 18px; font-size: 24px; font-weight: 800; }
-.count { display: inline-block; min-width: 30px; padding: 0 8px; margin-left: 6px; border: var(--line); border-radius: 999px; font-size: 15px; text-align: center; vertical-align: 3px; }
+/* Section heading: title and count badge on one centre line; the gap below leaves room for the card tabs. */
+.section {
+  display: flex; align-items: center; gap: var(--s2);
+  margin: 0 0 calc(var(--s5) + var(--tab-h));
+  font-size: var(--t-h2); font-weight: 800; line-height: 1.2; letter-spacing: -0.01em;
+}
+.count {
+  display: inline-grid; place-items: center;
+  min-width: 30px; height: 30px; padding: 0 var(--s2);
+  border: var(--line); border-radius: 999px;
+  font-size: var(--t-chip); font-weight: 800; line-height: 1; letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
 
-/* Folder cards. */
-.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 34px 22px; }
-.card { --c: var(--sand); padding-top: 22px; }
+/* Folder cards: equal heights per row, icon + meta on top, title and 플레이 chip pinned to the bottom. */
+.grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: calc(var(--s6) + var(--tab-h)) var(--s5); /* row gap includes the next row's tab */
+}
+.card { --c: var(--sand); display: flex; }
 .c-yellow { --c: var(--yellow); } .c-pink { --c: var(--pink); } .c-purple { --c: var(--purple); }
 .c-green { --c: var(--green); }   .c-lime { --c: var(--lime); }   .c-sand { --c: var(--sand); }
 
 .folder {
-  position: relative;
+  position: relative; flex: 1;
   display: grid;
   grid-template-columns: auto 1fr;
-  grid-template-rows: auto 1fr;
-  gap: 4px 14px;
-  min-height: 170px;
-  padding: 16px 16px 18px;
+  grid-template-areas: "icon meta" "title title" "play play";
+  grid-template-rows: auto 1fr auto;
+  column-gap: var(--s3);
+  min-height: 176px;
+  padding: var(--card-pad);
   background: #fff;
   border: var(--line); border-radius: 12px;
   box-shadow: 8px 9px 0 var(--ink);
@@ -103,56 +141,73 @@ body {
 }
 /* Coloured tab above the card's left half (sits on the card's top border). */
 .tab {
-  position: absolute; left: 10px; top: -27px;
-  width: 52%; height: 27px;
+  position: absolute; left: var(--s3); top: calc(-1 * var(--tab-h));
+  width: 52%; height: var(--tab-h);
   background: var(--c);
   border: var(--line); border-bottom: 0;
   border-radius: 8px 22px 0 0;
 }
 .icon {
+  grid-area: icon;
   display: grid; place-items: center;
-  width: 64px; height: 64px;
-  background: var(--c); border: var(--line); border-radius: 8px;
+  width: 56px; height: 56px;
+  background: var(--c); border: var(--line); border-radius: 10px;
 }
-.icon svg { width: 36px; height: 36px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.meta { display: flex; flex-direction: column; color: var(--muted); font-size: 16px; line-height: 1.5; padding-top: 2px; }
-.soon { align-self: flex-start; margin-top: 4px; padding: 0 8px; border-radius: 6px; background: var(--pink); color: #fff; font-weight: 800; font-size: 13px; }
-.title { grid-column: 1 / -1; align-self: end; font-size: 21px; font-weight: 800; line-height: 1.25; word-break: keep-all; }
+.icon svg { width: 30px; height: 30px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.meta {
+  grid-area: meta; align-self: center;
+  display: flex; flex-direction: column;
+  color: var(--muted); font-size: var(--t-meta); line-height: 1.45; word-break: keep-all;
+}
+.soon { align-self: flex-start; margin-top: var(--s1); padding: 0 var(--s2); border-radius: 6px; background: var(--pink); color: #fff; font-weight: 800; font-size: 0.8125rem; }
+.title {
+  grid-area: title; align-self: end;
+  margin-top: var(--s5);
+  font-size: var(--t-title); font-weight: 800; line-height: 1.25; letter-spacing: 0;
+  word-break: keep-all; text-wrap: balance;
+}
 .play {
-  position: absolute; right: 14px; bottom: 16px;
-  font-size: 14px; font-weight: 800;
-  padding: 2px 10px; border: var(--line); border-radius: 999px; background: var(--c);
+  grid-area: play; justify-self: end;
+  margin-top: var(--s3);
+  padding: var(--s1) var(--s3);
+  font-size: var(--t-chip); font-weight: 800; line-height: 1.2; white-space: nowrap;
+  border: var(--line); border-radius: 999px; background: var(--c);
 }
+.play:empty { display: none; }
 .folder:hover, .folder:focus-visible { transform: translate(-2px, -2px); box-shadow: 10px 11px 0 var(--ink); }
 .folder:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
 .folder:active { transform: translate(6px, 7px); box-shadow: 2px 2px 0 var(--ink); }
 .folder[aria-disabled="true"] { cursor: default; }
 .folder[aria-disabled="true"]:hover { transform: none; box-shadow: 8px 9px 0 var(--ink); }
-.folder .title { margin-bottom: 34px; } /* room for the 플레이 chip under the title */
 
-.empty, .notice { margin: 20px 0 0; font-weight: 700; }
-.notice { padding: 12px 16px; border: var(--line); border-radius: 12px; background: var(--sand); margin-bottom: 20px; }
+.empty, .notice { margin: var(--s5) 0 0; font-weight: 700; }
+.notice { padding: var(--s3) var(--s4); border: var(--line); border-radius: 12px; background: var(--sand); margin-bottom: var(--s5); }
 
-/* Phone: the panel becomes the screen (no outer frame, no background shapes). */
+/* Phone: the panel becomes the screen (no outer frame, no background shapes). Same rhythm, smaller steps. */
 @media (max-width: 640px) {
-  body { background: var(--paper); font-size: 16px; }
+  :root { --t-h2: 1.375rem; --t-title: 1.125rem; --t-meta: 0.875rem; --t-chip: 0.8125rem; --card-pad: var(--s3); --tab-h: 22px; }
+  body { background: var(--paper); }
   .bg { display: none; }
-  .app { width: 100%; margin: 0; padding: max(20px, env(safe-area-inset-top)) 16px 28px; border: 0; border-radius: 0; box-shadow: none; }
-  .mark { width: 46px; height: 46px; font-size: 22px; }
-  .hero { margin-top: 26px; }
-  .grid { gap: 30px 16px; }
-  .folder { min-height: 158px; padding: 12px 12px 14px; gap: 4px 10px; box-shadow: 6px 7px 0 var(--ink); }
-  .icon { width: 52px; height: 52px; }
-  .icon svg { width: 30px; height: 30px; }
-  .meta { font-size: 14px; }
-  .title { font-size: 18px; }
-  .play { right: 10px; bottom: 12px; font-size: 13px; }
-  .folder .title { margin-bottom: 30px; }
+  .app {
+    width: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none;
+    padding: max(var(--s5), env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) var(--s7) max(20px, env(safe-area-inset-left));
+  }
+  .mark { width: 44px; height: 44px; font-size: 1.375rem; }
+  .hero { margin-top: var(--s6); }
+  .lead { margin-bottom: var(--s5); }
+  .search { margin-bottom: 40px; }
+  .field, .go { height: 52px; }
+  .go { width: 52px; }
+  .grid { gap: calc(var(--s5) + var(--tab-h)) var(--s4); }
+  .folder { min-height: 164px; column-gap: var(--s2); box-shadow: 6px 7px 0 var(--ink); }
+  .icon { width: 44px; height: 44px; border-radius: 8px; }
+  .icon svg { width: 26px; height: 26px; }
+  .title { margin-top: var(--s4); }
+  .play { margin-top: var(--s2); }
 }
 
-/* Game popup: big on PC, the whole screen on a phone. */
-/* PC: the popup takes the game's own shape (--ar = width/height, set per game by app.js), as big as the window allows,
-   so no game is stretched and there are no black bars. */
+/* Game popup. PC: the popup takes the game's own shape (--ar = width/height, set per game by app.js), as big as the
+   window allows, so no game is stretched and there are no black bars. Phone: the whole screen. */
 .player {
   --ar: 16 / 9;
   width: min(1600px, 94vw, calc(88vh * var(--ar))); height: auto; aspect-ratio: var(--ar);
@@ -170,6 +225,7 @@ body {
   font: 900 28px/1 var(--font); cursor: pointer;
   box-shadow: 3px 3px 0 var(--ink);
 }
+.close:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
 @media (max-width: 900px), (pointer: coarse) {
   .player { width: 100vw; height: 100dvh; aspect-ratio: auto; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; box-shadow: none;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); } /* keep the game out of the notch */
@@ -187,9 +243,9 @@ body {
   .player.land::after {
     content: "휴대폰을 가로로 돌려 주세요";
     position: absolute; inset: 0;
-    display: grid; place-items: center; padding: 24px;
+    display: grid; place-items: center; padding: var(--s5);
     background: var(--yellow); color: var(--ink);
-    font: 900 26px/1.3 var(--font); text-align: center;
+    font: 900 1.625rem/1.3 var(--font); text-align: center; text-wrap: balance;
   }
 }
 

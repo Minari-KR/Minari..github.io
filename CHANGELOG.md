@@ -7,6 +7,12 @@
 - 공개 사이트 `https://minari-kr.github.io/`: Dev Game Site. 게임 4개(쭉쭉냥, 니아런, 치킨 파이어, 매그너스 라이더)를 PC·휴대폰 브라우저에서 플레이.
 - 남은 것: 실제 휴대폰(Android Chrome, iPhone Safari)에서 플레이·fps 확인, 매그너스 PC 온라인 빌드가 Unity 6000.6.0f1 업그레이드 뒤에도 되는지, 게임을 빨리 두 번 열 때 팝업이 닫히는 드문 경우.
 
+## 2026-12-01 — 글자 간격·위치 다시 잡기 (Claude)
+
+- 사용자: "글자 간격 및 요소들 위치 … 재배치", "외부에서 연관된 스킬 찾아서 적용".
+- 스킬: `find-skills`로 찾은 `jakubkrehel/skills@better-typography`(설치 4.9만)와 `vercel-labs/agent-skills@web-design-guidelines`(92.6만)를 설치하지 않고 읽어서 적용.
+- 바뀐 것(`style.css`): 4px 간격 단계 하나, 역할별 글자 크기 단계 하나(rem), 줄 높이 단위 없이, 24px 이상만 자간 줄임, 제목 줄바꿈 고르게, 숫자 배지 같은 폭 숫자, 카드 안을 격자로(아이콘·설명 / 제목 / 플레이 버튼), 줄 사이 간격에 폴더 탭 높이 포함, 입력칸 글자 17px(iOS 확대 방지), 검색칸 안내 글 끝에 "…".
+
 ## 2026-12-01 — Dev Game Site로 바꿈 (Claude)
 
 - 사용자: "포폴 사이트 자체를 그냥 내가 만든 게임들을 올리는 Dev Game Site로 변경", "모바일 환경에서 플레이 가능하도록", "최적화는 물론이고".
