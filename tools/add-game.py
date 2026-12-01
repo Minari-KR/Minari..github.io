@@ -35,7 +35,10 @@ STYLE = '''  <style id="site-fit">
     </style>
     <script src="../../volume.js"></script>
   </head>'''
-if 'id="site-fit"' not in html:
+if 'unity-fullscreen-container' not in html:
+    # custom template that sizes its own canvas (e.g. nia-run keeps 9:16): forcing 100% x 100% pushed its UI off screen
+    STYLE = '    <script src="../../volume.js"></script>\n  </head>'
+if 'id="site-fit"' not in html and 'volume.js' not in html:
     html = html.replace('</head>', STYLE, 1)
 (dst / 'index.html').write_text(html, encoding='utf-8')
 print(dst, sum(f.stat().st_size for f in dst.rglob('*') if f.is_file()) // 1_000_000, 'MB')
