@@ -23,6 +23,7 @@ function openGame(title, src, landscape, closeAt) {
   gameFrame.title = title;
   gameDialog.classList.toggle('land', !!landscape); // !!: toggle(x, undefined) would flip it // CSS asks portrait phones to rotate
   gameDialog.dataset.close = closeAt || 'tc';
+  gameDialog.style.setProperty('--ar', landscape ? '16 / 9' : '9 / 16'); // PC popup takes the game's shape (CSSOM is CSP-safe)
   gameDialog.showModal(); // before loading: Unity sizes its canvas at start, a hidden 0x0 frame would stay wrong
   setFrame(src);
   history.pushState(null, '');

@@ -152,8 +152,11 @@ body {
 }
 
 /* Game popup: big on PC, the whole screen on a phone. */
+/* PC: the popup takes the game's own shape (--ar = width/height, set per game by app.js), as big as the window allows,
+   so no game is stretched and there are no black bars. */
 .player {
-  width: min(1200px, 94vw); height: min(760px, 90vh);
+  --ar: 16 / 9;
+  width: min(1600px, 94vw, calc(88vh * var(--ar))); height: auto; aspect-ratio: var(--ar);
   padding: 0; border: 4px solid var(--ink); border-radius: 18px;
   background: #000; box-shadow: 12px 12px 0 var(--ink);
   overflow: visible; /* the × sits outside the frame on PC, clear of the game's own buttons */
@@ -169,7 +172,7 @@ body {
   box-shadow: 3px 3px 0 var(--ink);
 }
 @media (max-width: 900px), (pointer: coarse) {
-  .player { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; box-shadow: none;
+  .player { width: 100vw; height: 100dvh; aspect-ratio: auto; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; box-shadow: none;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); } /* keep the game out of the notch */
   .player iframe { border-radius: 0; }
   /* top centre: games keep their own buttons in the corners */
