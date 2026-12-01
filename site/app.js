@@ -41,12 +41,12 @@ gameFrame.addEventListener('load', () => gameFrame.focus()); // keys go to the g
 
 // --- Cards ----------------------------------------------------------------------------------------------------
 
-// Line icons in the reference's style: black 2px strokes on the coloured square.
+// Icons: Tabler Icons outline (https://tabler.io/icons, MIT License, (c) 2020-2024 Pawel Kuna), v3.24.0.
 const ICONS = {
-  cat: '<path d="M5 20v-9l-1-6 5 3h6l5-3-1 6v9z"/><circle cx="9.5" cy="13" r=".6"/><circle cx="14.5" cy="13" r=".6"/><path d="M11 16.5h2"/>',
-  run: '<circle cx="14" cy="4.5" r="2"/><path d="M9 21l3-6 3 2v4M6 12l3-4h5l3 4 3 1M12 15l-1-7"/>',
-  flame: '<path d="M12 21c-4 0-7-2.6-7-6.5 0-4 3.5-6 4-10 2.5 1.5 4 4 4 6 1-1 1.5-2.5 1.5-3.5 2.5 2 4.5 4.5 4.5 7.5 0 3.9-3 6.5-7 6.5z"/>',
-  bike: '<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 9h5l4.5 7.5M9 9 7.5 6H5M14 9l2-3h2.5M12 16.5l2-7.5"/>',
+  cat: '<path d="M20 3v10a8 8 0 1 1 -16 0v-10l3.432 3.432a7.963 7.963 0 0 1 4.568 -1.432c1.769 0 3.403 .574 4.728 1.546l3.272 -3.546z"/><path d="M2 16h5l-4 4"/><path d="M22 16h-5l4 4"/><path d="M12 16m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M9 11v.01"/><path d="M15 11v.01"/>',
+  run: '<path d="M13 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M4 17l5 1l.75 -1.5"/><path d="M15 21l0 -4l-4 -3l1 -6"/><path d="M7 12l0 -3l5 -1l3 3l3 1"/>',
+  flame: '<path d="M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.621 -2.333 5.588c0 3.704 3.134 6.706 7 6.706s7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235"/>',
+  bike: '<path d="M5 16m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M19 16m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M7.5 14h5l4 -4h-10.5m1.5 4l4 -4"/><path d="M13 6h2l1.5 3l2 4"/>',
 };
 
 function el(tag, cls, text) {

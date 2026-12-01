@@ -132,7 +132,6 @@ body {
 
 .empty, .notice { margin: 20px 0 0; font-weight: 700; }
 .notice { padding: 12px 16px; border: var(--line); border-radius: 12px; background: var(--sand); margin-bottom: 20px; }
-.foot { margin-top: 40px; color: var(--muted); font-size: 13px; }
 
 /* Phone: the panel becomes the screen (no outer frame, no background shapes). */
 @media (max-width: 640px) {
@@ -157,12 +156,12 @@ body {
 .player {
   --ar: 16 / 9;
   width: min(1600px, 94vw, calc(88vh * var(--ar))); height: auto; aspect-ratio: var(--ar);
-  padding: 0; border: 4px solid var(--ink); border-radius: 18px;
-  background: #000; box-shadow: 12px 12px 0 var(--ink);
+  padding: 0; border: 0; border-radius: 14px;
+  background: transparent; box-shadow: none; /* no black frame behind the game (user, 2026-12-01) */
   overflow: visible; /* the × sits outside the frame on PC, clear of the game's own buttons */
 }
 .player::backdrop { background: rgba(17, 17, 17, .72); }
-.player iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 14px; background: #000; }
+.player iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 14px; background: transparent; }
 .close {
   position: absolute; top: -22px; right: -22px; z-index: 1;
   width: 48px; height: 48px;
