@@ -2,141 +2,46 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="color-scheme" content="dark">
-  <title>Games Made with AI</title>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffd21f">
+  <title>Minari Dev Games</title>
   <link rel="stylesheet" href="style.css?v=eeea6dd6">
   <script src="games.js?v=eeea6dd6" defer></script>
   <script src="app.js?v=eeea6dd6" defer></script>
 </head>
 <body>
-  <h1 class="sr-only">Games Made with AI</h1>
-  <main>
+  <div class="bg" aria-hidden="true"><span class="bg-circle"></span><span class="bg-slab"></span></div>
+  <main class="app">
+    <header class="top">
+      <span class="mark" aria-hidden="true">M</span>
+      <span class="who">Minari · Dev Games</span>
+    </header>
 
-    <h2 class="section-title">Games Made with AI</h2>
+    <h1 class="hero">Play now.<br>Anywhere.</h1>
+    <p class="lead">제가 만든 Unity 게임을 브라우저에서 바로 플레이해 보세요. 휴대폰도 됩니다.</p>
+
+    <form class="search" role="search">
+      <label class="field">
+        <span class="hash" aria-hidden="true">#</span>
+        <input id="q" type="search" placeholder="게임 찾기" autocomplete="off" aria-label="게임 이름으로 찾기">
+      </label>
+      <button class="go" type="submit" aria-label="찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+    </form>
+
+    <h2 class="section">My Games <span id="count" class="count"></span></h2>
     <ul class="grid" id="grid"></ul>
+    <p class="empty" id="none" hidden>찾는 게임이 없어요.</p>
     <noscript><p class="empty">게임 목록을 보려면 JavaScript가 필요합니다.</p></noscript>
 
-    <section class="awards" aria-labelledby="awards-title">
-      <h2 id="awards-title">Awards</h2>
-      <ul class="award-list">
-        <li class="award"><img src="awards/sevenknights.webp" width="360" height="360" alt="" loading="lazy"><span class="award-year">2020</span><strong class="award-name">우수상</strong><span class="award-event">넷마블게임아카데미 5기</span>
-          <p class="award-brief"><span><b>Rhythm Shooter</b> · 4인 팀 · 기획 담당</span><a class="btn tint video" href="https://www.youtube.com/watch?v=dL3yAmkrDJc" aria-label="Rhythm Shooter 영상">영상</a></p>
-          <ul class="award-tags"><li>첫 팀 개발</li><li>비대면 협업</li><li>레퍼런스 기반 소통</li></ul>
-          <img class="award-photo" src="awards/photo-netmarble-academy.webp" width="670" height="362" alt="넷마블문화재단 게임아카데미 5기 수료식 수상 사진" loading="lazy">
-          <div class="award-detail">
-            <p class="award-about">외계 종족이 인간에게 힘의 원천인 음악을 빼앗으러 왔다는 컨셉의 리듬 기반 슈팅 게임입니다(Metal: Hellsinger와 비슷한 방식). 4인 팀의 기획 담당으로 참여했으며, 처음 경험한 팀 게임 개발입니다.</p>
-            <ol class="award-flow">
-              <li><b>문제 발생</b>코로나로 인해 예정되어 있던 대면 개발이 전면 취소되면서 모든 과정을 비대면으로 진행했습니다. 소통이 어려웠고, 결과물이 기획 의도와 다르게 나오는 일이 생겼습니다.</li>
-              <li><b>문제 정의와 해결</b>글과 단어만으로 설명하려 한 것이 원인이라고 판단했습니다. 제가 구상한 리듬 기반 슈팅 게임과 비슷한 레퍼런스를 찾아, 이를 기준으로 다시 설명했습니다.</li>
-              <li><b>갈등 해소</b>레퍼런스를 기준으로 이야기하자 소통이 수월해졌고 개발에도 진척이 있었습니다. 그 결과 Rhythm Shooter를 완성해 우수상을 수상했습니다.</li>
-            </ol>
-          </div>
-        </li>
-        <li class="award"><img src="awards/mokoko.webp" width="360" height="360" alt="" loading="lazy"><span class="award-year">2025</span><strong class="award-name">베스트 리더상</strong><span class="award-event">스토브 크루 2기</span>
-          <p class="award-brief"><span><b>쓰토루</b> · 팀장 · 팀 채널 약 3개월 운영</span><a class="btn tint store" href="https://www.youtube.com/@%EC%93%B0%ED%86%A0%EB%A3%A8" target="_blank" rel="noopener noreferrer" aria-label="쓰토루 유튜브 채널 (새 탭)">채널</a></p>
-          <ul class="award-tags"><li>팀장</li><li>업로드 일정 관리</li><li>인디게임 마케팅</li></ul>
-          <img class="award-photo" src="awards/photo-stove-crew.webp" width="1040" height="827" alt="스토브 크루 어워즈에서 베스트 리더상을 받는 사진" loading="lazy">
-          <div class="award-detail">
-            <p class="award-about">스토브 스토어에 입점한 인디게임을 직접 플레이하고, 리뷰와 유튜브 숏폼 콘텐츠를 만들어 마케팅하는 활동입니다. 팀장으로 팀 채널을 약 3개월간 운영했습니다.</p>
-            <ol class="award-flow">
-              <li><b>문제 발생</b>채널을 운영하며 가장 어려웠던 것은 팀원 간의 소통이었습니다. 연락이 닿지 않는 팀원이 생기거나 업로드 예정일이 어긋나, 콘텐츠를 올리지 못하는 날이 있었습니다.</li>
-              <li><b>문제 정의와 해결</b>한 사람의 일정이 어긋나면 채널 업로드가 멈추는 것이 문제라고 보았습니다. 급한 날은 제가 미리 만들어 둔 콘텐츠로 채웠고, 같은 일이 반복되지 않도록 저를 포함한 모든 팀원이 여분 영상을 1개 이상 준비해 두게 했습니다.</li>
-              <li><b>갈등 해소</b>만약의 상황에 함께 대비하면서 팀원들과 이야기하는 시간이 늘었고, 활동이 끝날 때까지 좋은 협력 관계를 유지했습니다. 그 결과 팀 내 평가와 주최 측 평가 점수로 베스트 리더상을 수상했습니다.</li>
-            </ol>
-          </div>
-        </li>
-        <li class="award"><img src="awards/helmet.webp" width="360" height="360" alt="" loading="lazy"><span class="award-year">2025</span><strong class="award-name">대상</strong><span class="award-event">대전 게임 브릿지</span>
-          <p class="award-brief"><span><b>Barrel Good Barrel</b> · 3인 팀 · 팀장 · 기획</span><a class="btn primary" href="games/barrel-good-barrel/index.html" aria-label="Barrel Good Barrel 플레이">플레이</a></p>
-          <ul class="award-tags"><li>팀장</li><li>8개월 개발</li><li>로드맵 전면 수정</li></ul>
-          <img class="award-photo" src="awards/photo-game-bridge.webp" width="730" height="416" alt="2025 대전 게임 브릿지 시상식 단체 사진" loading="lazy">
-          <div class="award-detail">
-            <p class="award-about">탄막 로그라이크 게임입니다. 3인 팀의 팀장 겸 기획자로 약 8개월간 개발했습니다.</p>
-            <ol class="award-flow">
-              <li><b>문제 발생</b>팀에 아트 담당이 없었습니다. 또 학기를 포함해 8개월 동안 개발이 이어지면서 팀원이 번아웃을 겪었고, 연락이 닿지 않는 일도 생겼습니다.</li>
-              <li><b>문제 정의와 해결</b>아트 문제는 에셋을 활용하되, 게임의 톤앤매너에 최대한 맞는 것을 골라 직접 수정하는 방식으로 풀었습니다. 번아웃은 학기 중에도 이어진 개발 일정이 원인이라고 판단해, 처음 설계한 로드맵을 전면 수정했습니다.</li>
-              <li><b>갈등 해소</b>로드맵을 바꾼 뒤 개발 팀원이 일정 압박에서 벗어날 수 있었습니다. 완성한 게임으로 대전 게임 브릿지에서 대상을 수상했습니다.</li>
-            </ol>
-          </div>
-        </li>
-        <li class="award"><img src="awards/paimon.webp" width="360" height="360" alt="" loading="lazy"><span class="award-year">2026</span><strong class="award-name">국가수리과학연구소장상</strong><span class="award-event">대전 인디(inD) 게임잼</span>
-          <p class="award-brief"><span><b>Reflectory</b> · 기획 담당</span><a class="btn primary" href="games/reflectory/index.html" aria-label="Reflectory 플레이">플레이</a></p>
-          <ul class="award-tags"><li>주제 해석</li><li>AI 프로토타입</li><li>팀 합의</li></ul>
-          <img class="award-photo" src="awards/photo-ind-gamejam.webp" width="1040" height="780" alt="2026 대전 인디 게임잼에서 Reflectory를 띄운 노트북을 들고 팀원들과 찍은 사진" loading="lazy">
-          <div class="award-detail">
-            <p class="award-about">게임잼 주제 '무한'을 거울 사이에서 무한히 튕기는 플레이로 해석한 디펜스 로그라이크 게임입니다. 기획자로 참여했습니다.</p>
-            <ol class="award-flow">
-              <li><b>문제 발생</b>팀 빌딩 과정에서 아트 인원이 적어 저희 팀은 아트 팀원을 배정받지 못했습니다. 주제가 발표된 뒤에도 어떤 게임을 만들지 빠르게 정하지 못해, 첫날 밤까지 방향이 잡히지 않았습니다.</li>
-              <li><b>문제 정의와 해결</b>먼저 아트가 없어도 큰 문제가 되지 않는 컨셉과 플레이를 찾는 것을 기획의 조건으로 삼았습니다. 방향을 정하는 방식도 바꿨습니다. AI를 활용해 각자 생각하는 '무한'을 제한 시간 안에 플레이 가능한 웹 프로토타입으로 만들고, 그 결과물을 보고 방향을 정하기로 팀과 합의했습니다.</li>
-              <li><b>갈등 해소</b>합의한 방식대로 방향을 정했고, '무한'을 게임 플레이로 풀어낸 Reflectory를 제작했습니다. 그 결과 주제 해석과 독창성 부문에서 가산점을 받아 국가수리과학연구소장상을 수상했습니다.</li>
-            </ol>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="workflow" aria-labelledby="workflow-title">
-      <h2 id="workflow-title">AI Workflow</h2>
-      <a class="workflow-link" href="workflow.html" aria-label="AI Workflow 그림 크게 보기">
-        <img src="workflow.webp" width="1768" height="1037" loading="lazy"
-          alt="AI Workflow: 1 목표 정하기(문제·기준을 내가 정함), 2 지휘 AI 계획(브리프·일 나누기), 3 스킬 찾기(외부 스킬 비교), 4 나눠 맡기기(가장 알맞은 AI에게), 5 검토(테스트·화면 확인), 6 내가 고르기(실제 결과를 보고 결정), 7 기록·배운 점(다음 작업에 반영), 그리고 다시 1로 돌아가며 개선. 4단계에서 Opus(어려운 일·설계), Sonnet(코드·문서), Haiku(단순 반복), Codex(이미지), Grok(영상), Gemini(긴 글 다듬기), ComfyUI(캐릭터 그림, 내 PC)에게 나눠 맡기고, 큰 일은 Orca로 일꾼 세션을 따로 열어 진행이 보이게 한다.">
-        <!-- Motion only says "this loop keeps running": coordinates are the picture's own pixels (1768x1037).
-             No step-by-step reveal; everything runs at once. Hidden with prefers-reduced-motion (style.css). -->
-        <svg class="workflow-anim" viewBox="0 0 1768 1037" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <defs>
-            <!-- the moving light passes behind the "반복하며 개선" label instead of over its letters -->
-            <mask id="wf-label-gap"><rect width="1768" height="1037" fill="#fff"/><rect x="698" y="140" width="406" height="56" rx="28" fill="#000"/></mask>
-            <radialGradient id="wf-glow"><stop offset="0" stop-color="#d9f5e4"/><stop offset=".35" stop-color="#7fb89a"/><stop offset="1" stop-color="#7fb89a" stop-opacity="0"/></radialGradient>
-          </defs>
-          <g class="wf-pulse">
-            <circle cx="167" cy="241" r="31"/><circle cx="402" cy="241" r="31"/><circle cx="638" cy="241" r="31"/><circle cx="884" cy="241" r="31"/>
-            <circle cx="1128" cy="241" r="31"/><circle cx="1368" cy="241" r="31"/><circle cx="1602" cy="241" r="31"/>
-          </g>
-          <g mask="url(#wf-label-gap)">
-            <circle r="14" fill="url(#wf-glow)"><animateMotion dur="5s" repeatCount="indefinite" path="M1602 205 V181 Q1602 167 1588 167 H182 Q168 167 168 181 V205"/></circle>
-            <circle r="14" fill="url(#wf-glow)"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite" path="M1602 205 V181 Q1602 167 1588 167 H182 Q168 167 168 181 V205"/></circle>
-          </g>
-          <g class="wf-flow">
-            <circle r="9" fill="url(#wf-glow)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M884 528 V578 H260 V606"/></circle>
-            <circle r="9" fill="url(#wf-glow)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M884 528 V578 H471 V606"/></circle>
-            <circle r="9" fill="url(#wf-glow)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M884 528 V578 H682 V606"/></circle>
-            <circle r="9" fill="url(#wf-glow)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M884 528 V606"/></circle>
-            <circle r="9" fill="url(#wf-glow)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M884 528 V578 H1084 V606"/></circle>
-            <circle r="9" fill="url(#wf-glow)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M884 528 V578 H1297 V606"/></circle>
-            <circle r="9" fill="url(#wf-glow)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M884 528 V578 H1507 V606"/></circle>
-          </g>
-        </svg>
-      </a>
-
-      <h3 class="wf-sub">AI 구조 설계 이유</h3>
-      <ol class="why">
-        <li><span class="why-icons"><img src="wf-icons/goal.webp" alt="" width="60" height="54"><img src="wf-icons/plan.webp" alt="" width="60" height="54"></span><strong>AI가 상상하지 않게</strong>
-          <p>LLM을 쓸 때 가장 큰 문제는 AI가 알아서 작업하면서 빈 곳을 상상으로 채운다는 점입니다. 그러면 제가 처음 구상한 모습과 다른 방향으로 흘러가기 쉽습니다. 그래서 작업 전에 목표를 분명히 정하고, 브리프와 일 나누기 단계를 두었습니다. 목표가 분명해야 원하는 결과에 빨리 도달하고, 되돌리는 시간을 아낄 수 있습니다.</p></li>
-        <li><span class="why-icons"><img src="wf-icons/split.webp" alt="" width="60" height="54"></span><strong>잘하는 AI에게 잘하는 일을</strong>
-          <p>하나의 에이전트에 모든 일을 맡기지 않고, 장점이 뚜렷한 AI들을 함께 씁니다. 이미지 생성은 GPT(Codex)에, 글 다듬기는 Gemini에 맡기는 식으로 일마다 가장 알맞은 AI를 배치합니다.</p></li>
-        <li><span class="why-icons"><img src="wf-icons/review.webp" alt="" width="60" height="54"></span><strong>한 번 더 확인</strong>
-          <p>앞의 단계를 거쳐도 문제가 남아 있을 수 있어서, 완성된 결과는 AI에게 한 번 더 검토를 맡깁니다.</p></li>
-        <li><span class="why-icons"><img src="wf-icons/record.webp" alt="" width="60" height="54"></span><strong>다음 작업이 더 나아지게</strong>
-          <p>작업이 끝나면 제가 고른 결과가 어떤 점에서 좋았는지, 왜 그것을 선택했는지 MD 파일로 남깁니다. AI는 다음 작업을 시작할 때 이 파일을 먼저 읽습니다. 그래서 비슷한 작업에서 같은 실수를 할 확률이 줄고, 작업할수록 결과물이 좋아지는 구조가 됩니다.</p></li>
-      </ol>
-
-    </section>
+    <footer class="foot">© Minari · 게임 속 캐릭터와 리소스의 권리는 각 원작자에게 있습니다.</footer>
   </main>
 
   <dialog class="player game" id="game" aria-label="게임 플레이">
     <button class="close" type="button" aria-label="닫기">×</button>
-    <iframe title="게임" allow="fullscreen; autoplay; gamepad"></iframe>
-  </dialog>
-
-  <dialog class="player" id="player" aria-label="플레이 영상">
-    <button class="close" type="button" aria-label="닫기">×</button>
-    <video controls playsinline preload="none"></video>
-  </dialog>
-  <dialog class="player award-pop" id="award-pop" aria-label="수상 상세">
-    <button class="close" type="button" aria-label="닫기">×</button>
-    <ul class="award-list"></ul>
+    <iframe title="게임" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
   </dialog>
 </body>
 </html>

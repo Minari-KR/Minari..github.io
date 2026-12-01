@@ -7,10 +7,11 @@
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
   <style id="gallery-dark">
-      html, body { margin: 0; height: 100%; background: #16181d; overflow: hidden; }
+      html, body { margin: 0; height: 100%; background: #b0d4cf; overflow: hidden; display: grid; place-items: center; }
       #unity-container.unity-desktop { left: 50%; top: 50%; transform: translate(-50%, -50%); }
       #unity-canvas { width: min(100vw, calc(100vh * 540 / 960)) !important; height: min(100vh, calc(100vw * 960 / 540)) !important; display: block; }
-      #unity-canvas { background: #16181d; }
+      #unity-canvas { background: #b0d4cf; }
+      #unity-container.unity-mobile { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: auto; height: auto; }
       #unity-footer { display: none; }
     </style>
     <script src="../../volume.js"></script>

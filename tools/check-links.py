@@ -25,5 +25,11 @@ for page in site.rglob("*.html"):
             target = target / "index.html"
         if not target.is_file():
             bad.append(f"{page.relative_to(site)}: {ref}")
+# Every play path in games.js must exist, with its build named Build/<slug>.* (app.js prefetch expects that).
+for slug in re.findall(r"play: 'games/([\w-]+)/index\.html'", (site / "games.js").read_text(encoding="utf-8")):
+    for f in ["index.html"] + [f"Build/{slug}.{e}" for e in ("loader.js", "framework.js", "wasm", "data")]:
+        p = site / "games" / slug / f
+        if not p.is_file() and not p.with_name(p.name + ".unityweb").is_file():  # .unityweb: gzip build
+            bad.append(f"games.js: games/{slug}/{f} missing")
 print("\n".join(bad) or "links ok")
 sys.exit(1 if bad else 0)

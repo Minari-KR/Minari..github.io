@@ -1,282 +1,194 @@
-/* Soft dark: dark grey (not pure black) and off-white text (not pure white) to cut glare. */
+/* Neo-brutalist look from the user's reference (D:\06_GPT_생성물\이미지\2026-12-01_DevGameSite_레퍼런스\ref.png):
+   cream panel, 3-4px black borders, hard black offset shadows, folder cards with a coloured tab. */
 :root {
-  --bg: #16181d;
-  --surface: #1f2228;
-  --surface-hover: #262a31;
-  --line: #2e333b;
-  --text: #eef0f3;
-  --muted: #b8bec8;      /* brighter: thin system Korean fonts fade on dark */
-  --accent: #7fb89a;       /* soft green, ~8:1 on --bg */
-  --accent-ink: #12261b;
-  --radius: 12px;
-  --font: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+  --ink: #111111;
+  --paper: #fbf8f2;
+  --muted: #5b5b5b;
+  --yellow: #ffd21f;
+  --pink: #f2577a;
+  --purple: #7f6bf2;
+  --green: #43c23b;
+  --lime: #9ad62a;
+  --sand: #fcdc8a;
+  --line: 3px solid var(--ink);
+  --font: Pretendard, "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
-
-html { font-size: 125%; }  /* every size is in rem: 16px base -> 20px, same scale as the document pages */
-
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font);
-  line-height: 1.55;
-  font-weight: 500;
-  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 500 17px/1.45 var(--font);
+  overflow-x: hidden;
 }
 
-main {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 48px 24px 0;
+/* Background shapes (PC only): pink circle top-left, purple slab bottom-right. */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.bg-circle { position: absolute; left: -12vw; top: 12vh; width: 40vw; height: 40vw; max-width: 520px; max-height: 520px; border-radius: 50%; background: var(--pink); }
+.bg-slab { position: absolute; right: 0; bottom: 0; width: 62vw; height: 55vh; background: var(--purple); clip-path: polygon(0 28%, 100% 0, 100% 100%, 0 100%); }
+
+/* The panel: a phone-like card on PC, the whole screen on a phone. */
+.app {
+  position: relative;
+  width: min(620px, calc(100% - 48px));
+  margin: 56px auto 72px;
+  padding: 36px 32px 28px;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: 44px;
+  box-shadow: 18px 18px 0 var(--ink);
 }
 
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.top { display: flex; align-items: center; gap: 12px; }
+.mark {
+  display: grid; place-items: center;
+  width: 52px; height: 52px;
+  background: var(--paper);
+  border: var(--line); border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--ink);
+  font-weight: 900; font-size: 26px;
+}
+.who { font-weight: 800; font-size: 17px; }
 
-.grid {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 64px;
+.hero { margin: 34px 0 10px; font-size: clamp(40px, 9vw, 60px); line-height: 1.04; font-weight: 900; letter-spacing: -0.02em; }
+.lead { margin: 0 0 22px; color: var(--muted); font-size: 17px; }
+
+/* Search row: input box + yellow square, like the reference's "paste link" row. */
+.search { display: flex; gap: 12px; margin-bottom: 30px; }
+.field {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
+  min-height: 60px; padding: 0 18px;
+  background: #fff; border: var(--line); border-radius: 12px;
+  box-shadow: 5px 6px 0 var(--ink);
+}
+.hash { font-weight: 900; font-size: 24px; }
+.field input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 600 18px var(--font); color: var(--ink); }
+.field:focus-within { outline: 3px solid var(--purple); outline-offset: 3px; }
+.go {
+  display: grid; place-items: center;
+  width: 60px; min-height: 60px;
+  background: var(--yellow); border: var(--line); border-radius: 12px;
+  box-shadow: 5px 6px 0 var(--ink);
+  padding: 0; cursor: pointer; color: inherit;
+}
+.go:active { transform: translate(4px, 5px); box-shadow: 1px 1px 0 var(--ink); }
+.go:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+.go svg { width: 30px; height: 30px; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+
+.section { margin: 0 0 18px; font-size: 24px; font-weight: 800; }
+.count { display: inline-block; min-width: 30px; padding: 0 8px; margin-left: 6px; border: var(--line); border-radius: 999px; font-size: 15px; text-align: center; vertical-align: 3px; }
+
+/* Folder cards. */
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 34px 22px; }
+.card { --c: var(--sand); padding-top: 22px; }
+.c-yellow { --c: var(--yellow); } .c-pink { --c: var(--pink); } .c-purple { --c: var(--purple); }
+.c-green { --c: var(--green); }   .c-lime { --c: var(--lime); }   .c-sand { --c: var(--sand); }
+
+.folder {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 460px));  /* game cards about 460px wide */
-  gap: 24px;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 4px 14px;
+  min-height: 170px;
+  padding: 16px 16px 18px;
+  background: #fff;
+  border: var(--line); border-radius: 12px;
+  box-shadow: 8px 9px 0 var(--ink);
+  color: inherit; text-decoration: none;
+  transition: transform .12s, box-shadow .12s;
 }
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: background-color 160ms, transform 160ms;
+/* Coloured tab above the card's left half (sits on the card's top border). */
+.tab {
+  position: absolute; left: 10px; top: -27px;
+  width: 52%; height: 27px;
+  background: var(--c);
+  border: var(--line); border-bottom: 0;
+  border-radius: 8px 22px 0 0;
 }
-
-.card:hover { background: var(--surface-hover); transform: translateY(-2px); }
-
-.thumb {
-  aspect-ratio: 16 / 9;
-  background: #0f1114;
+.icon {
+  display: grid; place-items: center;
+  width: 64px; height: 64px;
+  background: var(--c); border: var(--line); border-radius: 8px;
 }
-
-.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-.body {
-  padding: 16px 20px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1;
+.icon svg { width: 36px; height: 36px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.meta { display: flex; flex-direction: column; color: var(--muted); font-size: 16px; line-height: 1.5; padding-top: 2px; }
+.soon { align-self: flex-start; margin-top: 4px; padding: 0 8px; border-radius: 6px; background: var(--pink); color: #fff; font-weight: 800; font-size: 13px; }
+.title { grid-column: 1 / -1; align-self: end; font-size: 21px; font-weight: 800; line-height: 1.25; word-break: keep-all; }
+.play {
+  position: absolute; right: 14px; bottom: 16px;
+  font-size: 14px; font-weight: 800;
+  padding: 2px 10px; border: var(--line); border-radius: 999px; background: var(--c);
 }
+.folder:hover, .folder:focus-visible { transform: translate(-2px, -2px); box-shadow: 10px 11px 0 var(--ink); }
+.folder:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
+.folder:active { transform: translate(6px, 7px); box-shadow: 2px 2px 0 var(--ink); }
+.folder[aria-disabled="true"] { cursor: default; }
+.folder[aria-disabled="true"]:hover { transform: none; box-shadow: 8px 9px 0 var(--ink); }
+.folder .title { margin-bottom: 34px; } /* room for the 플레이 chip under the title */
 
-.genre { margin: 0; font-size: .875rem; color: var(--accent); font-weight: 700; }
+.empty, .notice { margin: 20px 0 0; font-weight: 700; }
+.notice { padding: 12px 16px; border: var(--line); border-radius: 12px; background: var(--sand); margin-bottom: 20px; }
+.foot { margin-top: 40px; color: var(--muted); font-size: 13px; }
 
-h2 { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; }
-
-.actions { display: flex; gap: 8px; margin-top: auto; padding-top: 16px; }
-.docs { margin-top: 0; padding-top: 8px; flex-wrap: wrap; }
-.docs .btn { flex: 1 1 auto; padding: 0 8px; font-size: .875rem; white-space: nowrap; }  /* three labels on one line; a fourth wraps to a new row */
-
-.btn {
-  flex: 1;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background-color 160ms, border-color 160ms, transform 160ms;
-}
-
-.btn:active { transform: scale(.98); }
-.btn:focus-visible, .close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-.primary { background: var(--accent); color: var(--accent-ink); }
-.primary:hover { background: #95c7ac; }
-
-.ghost { border: 1px solid var(--line); color: var(--text); }
-.ghost:hover { border-color: var(--muted); }
-
-/* document row: pastel fills so the buttons stand out from the dark card */
-.tint { color: #1c1a24; }
-.tint:hover { filter: brightness(1.08); }
-.doc { background: #cdbff5; }    /* lavender */
-.store { background: #abd5f4; }  /* sky */
-.video { background: #f6bccb; }  /* pink */
-
-.empty { color: var(--muted); }
-
-.notice {
-  margin: 16px 0 0;
-  padding: 12px 16px;
-  border: 1px solid #6b5a2e;
-  border-radius: 8px;
-  background: #2a2618;
-  color: #e8d9a8;
-}
-
-.player {
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius);
-  background: #000;
-  width: min(1100px, 92vw);
-  overflow: visible;
-}
-
-.player::backdrop { background: rgba(8, 9, 11, .85); }
-.player video { width: 100%; display: block; border-radius: var(--radius); }
-.player video[hidden] { display: none; }
-.player iframe { width: 100%; aspect-ratio: 16 / 9; max-height: 100%; border: 0; display: block; border-radius: var(--radius); }
-
-.game {
-  width: 94vw;
-  height: calc(94vh - 48px);
-  margin-top: calc(3vh + 48px);
-  background: var(--bg);
-}
-
-.game iframe { width: 100%; height: 100%; border: 0; display: block; border-radius: var(--radius); }
-
-.close {
-  position: absolute;
-  top: -48px;
-  right: 0;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--text);
-  font-size: 1.5rem;
-  cursor: pointer;
-}
-
+/* Phone: the panel becomes the screen (no outer frame, no background shapes). */
 @media (max-width: 640px) {
-  main { padding-left: 16px; padding-right: 16px; padding-top: 32px; }
-  .grid { gap: 16px; }
+  body { background: var(--paper); font-size: 16px; }
+  .bg { display: none; }
+  .app { width: 100%; margin: 0; padding: max(20px, env(safe-area-inset-top)) 16px 28px; border: 0; border-radius: 0; box-shadow: none; }
+  .mark { width: 46px; height: 46px; font-size: 22px; }
+  .hero { margin-top: 26px; }
+  .grid { gap: 30px 16px; }
+  .folder { min-height: 158px; padding: 12px 12px 14px; gap: 4px 10px; box-shadow: 6px 7px 0 var(--ink); }
+  .icon { width: 52px; height: 52px; }
+  .icon svg { width: 30px; height: 30px; }
+  .meta { font-size: 14px; }
+  .title { font-size: 18px; }
+  .play { right: 10px; bottom: 12px; font-size: 13px; }
+  .folder .title { margin-bottom: 30px; }
+}
 
-  /* Phone: popups use the whole screen; the close button sits inside, top right, clear of the notch */
-  .player { width: 100vw; max-width: 100vw; margin: auto 0; border-radius: 0; }
-  .game { height: 100dvh; max-height: 100dvh; margin: 0; }
-  .game iframe, .player video, .player iframe { border-radius: 0; }
-  .close {
-    top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); z-index: 1;
-    background: rgba(31, 34, 40, .9); box-shadow: 0 0 0 1px var(--line);
+/* Game popup: big on PC, the whole screen on a phone. */
+.player {
+  width: min(1200px, 94vw); height: min(760px, 90vh);
+  padding: 0; border: 4px solid var(--ink); border-radius: 18px;
+  background: #000; box-shadow: 12px 12px 0 var(--ink);
+  overflow: visible; /* the × sits outside the frame on PC, clear of the game's own buttons */
+}
+.player::backdrop { background: rgba(17, 17, 17, .72); }
+.player iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 14px; background: #000; }
+.close {
+  position: absolute; top: -22px; right: -22px; z-index: 1;
+  width: 48px; height: 48px;
+  border: var(--line); border-radius: 12px;
+  background: var(--yellow); color: var(--ink);
+  font: 900 28px/1 var(--font); cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+@media (max-width: 900px), (pointer: coarse) {
+  .player { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; box-shadow: none;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); } /* keep the game out of the notch */
+  .player iframe { border-radius: 0; }
+  /* top centre: games keep their own buttons in the corners */
+  .close { top: max(6px, env(safe-area-inset-top)); right: auto; left: 50%; transform: translateX(-50%); width: 48px; height: 48px; opacity: .8; }
+  /* per game (games.js closeAt): a corner its own HUD leaves free */
+  .player[data-close="tl"] .close { left: max(6px, env(safe-area-inset-left)); transform: none; }
+  .player[data-close="tr"] .close { left: auto; right: max(6px, env(safe-area-inset-right)); transform: none; }
+  .player[data-close="bl"] .close { top: auto; bottom: max(6px, env(safe-area-inset-bottom)); left: max(6px, env(safe-area-inset-left)); transform: none; }
+}
+
+/* Landscape game on a phone held upright: ask to rotate (the game keeps loading underneath). */
+@media (orientation: portrait) and (pointer: coarse) {
+  .player.land::after {
+    content: "휴대폰을 가로로 돌려 주세요";
+    position: absolute; inset: 0;
+    display: grid; place-items: center; padding: 24px;
+    background: var(--yellow); color: var(--ink);
+    font: 900 26px/1.3 var(--font); text-align: center;
   }
-
-  /* the workflow picture is too small to read inline on a phone; say it opens large */
-  .workflow-link::after {
-    content: "눌러서 크게 보기"; display: block; padding: 10px 0 12px; text-align: center;
-    font-size: .75rem; color: var(--muted); background: var(--surface);
-  }
 }
 
-/* AI workflow picture under the game cards (its colours match this page, background #16181d) */
-.workflow { padding-bottom: 80px; }
-.workflow h2, .awards h2, .section-title { margin: 16px 0 20px; font-size: clamp(1.375rem, 3vw, 1.75rem); font-weight: 800; letter-spacing: -.02em; }
-.workflow-link { position: relative; display: block; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; cursor: zoom-in; }
-.workflow-link img { display: block; width: 100%; height: auto; }
-/* Under the picture: why each step exists (four cards, icons cut from workflow.webp), */
-.wf-sub { margin: 48px 0 16px; font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; }
-.why { list-style: none; margin: 0; padding: 0; }
-.why-icons { display: flex; gap: 6px; }
-.why-icons img { height: 54px; width: auto; mix-blend-mode: lighten; }
-.why strong { display: block; font-size: 1.1rem; margin: 2px 0 8px; }
-.why p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.7; word-break: keep-all; }
-.why strong { word-break: keep-all; }
-.why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.why li { padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
-.why strong { margin-top: 14px; white-space: nowrap; font-size: 1.05rem; }  /* titles stay on one line */
-.workflow-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-/* Motion layer over the workflow picture: a light circling the loop, lights flowing to the AIs, all number circles
-   breathing together. SMIL/CSS only (no script). */
-.workflow-anim { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1768 / 1037; pointer-events: none; }  /* the picture's box, not the link's */
-.wf-pulse circle { fill: none; stroke: var(--accent); stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: wf-breathe 2.8s ease-in-out infinite; }
-@keyframes wf-breathe {
-  0%, 100% { opacity: 0; transform: scale(1); }
-  50% { opacity: .55; transform: scale(1.18); }
-}
-
-/* Awards at the top: four dark cards, sticker on the left, year / award / event on the right.
-   The text sizes itself to the card (container units), so the longest name (11 letters) stays on one line and
-   never widens the card: without this the page overflowed sideways between 761 and 960px. */
-.awards { padding-bottom: 40px; }
-.award-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }  /* 2 x 2 */
-/* Cards show only photo, award, game and keywords; the story opens in a popup ("자세히", app.js adds .folded).
-   Four cards in one row from 1100px so the section reads at a glance. */
-.award-list.folded .award-detail { display: none; }
-.award-more { grid-column: 1 / -1; margin-top: 16px; }
-@media (min-width: 1100px) {
-  .award-list.folded { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  /* the photo already says which award; dropping the sticker gives the name room to be read */
-  .award-list.folded .award { --sticker: 0px; --gap: 0px; --name-max: 1.375rem; padding: 20px; }
-  .award-list.folded .award > img:first-child { display: none; }
-  .award-list.folded .award-photo { margin-bottom: 16px; }
-}
-.award-pop { background: var(--bg); max-height: 90vh; overflow: visible; }
-.award-pop .award-list { display: block; max-height: 90vh; overflow-y: auto; border-radius: var(--radius); }
-.award-pop .award { border: 0; }
-.award-pop .award-photo { max-height: 42vh; }
-.award-pop .award-more { display: none; }
-/* Wide screens: the awards spread past the 1200px column (up to 2200px) and the four cards sit in one row. */
-@media (min-width: 1800px) {
-  .awards { margin-inline: max(-500px, calc(600px - 50vw + 24px)); }
-  .award-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .award-list .award { --sticker: 88px; --gap: 20px; --name-max: 1.25rem; }  /* smaller sticker leaves the name room in a quarter-width card */
-}
-.award {
-  --sticker: 120px; --gap: 28px; --name-max: clamp(1.25rem, 2.2vw, 1.625rem);
-  --fit: calc((100cqi - var(--sticker) - var(--gap) - 16px) / 11.5);  /* font size at which 11 letters fill the text column */
-  container-type: inline-size;
-  display: grid; grid-template-columns: var(--sticker) minmax(0, 1fr); column-gap: var(--gap); align-content: start;
-  min-height: 168px; padding: 24px 32px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-}
-.award img { grid-area: 2 / 1 / 5 / 2; width: var(--sticker); height: var(--sticker); align-self: center; transform: rotate(-6deg); }
-.award-year { grid-area: 2 / 2; font-size: min(1rem, calc(var(--fit) * .8)); font-weight: 700; color: var(--accent); }
-.award-name { grid-area: 3 / 2; margin: 2px 0 4px; font-size: min(var(--name-max), var(--fit)); line-height: 1.3; letter-spacing: -.02em; white-space: nowrap; }
-.award-event { grid-area: 4 / 2; font-size: min(1.0625rem, calc(var(--fit) * .8)); color: var(--muted); }
-/* Under the sticker row, full card width: brief (game · team · role, video), keyword chips, then the detail rows. */
-.award-brief, .award-tags, .award-detail { grid-column: 1 / -1; font-size: .875rem; }
-.award-detail { font-size: .9rem; line-height: 1.65; }
-.award-brief { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 16px 0 0; }
-.award-brief .btn { flex: none; padding: 0 20px; }
-.award-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; }
-.award-tags li { padding: 1px 12px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 700; }
-.award-detail { margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--line); word-break: keep-all; text-wrap: pretty; }  /* break between words, no one-word last line */
-.award-about { margin: 0 0 14px; color: var(--muted); }
-/* Photo of the award across the top of the card. One 16:9 box for all four so the two columns line up;
-   the taller photos lose a little at the bottom (people's heads and the stage title stay in). */
-.award .award-photo { grid-column: 1 / -1; grid-row: 1; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 20%; margin: 0 0 20px; border-radius: 12px; transform: none; }
-/* Three numbered steps joined by a line: problem -> how it was defined and solved -> how it settled. */
-.award-flow { list-style: none; margin: 0; padding: 0; counter-reset: step; }
-.award-flow li { position: relative; padding: 0 0 14px 36px; counter-increment: step; }
-.award-flow li:last-child { padding-bottom: 0; }
-.award-flow li::before {
-  content: counter(step); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%;
-  display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-size: .75rem; font-weight: 800;
-}
-.award-flow li:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 30px; bottom: 2px; width: 2px; background: var(--line); }
-.award-flow b { display: block; color: var(--accent); }
-@container (min-width: 860px) {  /* wide card: the three steps sit side by side, left to right */
-  .award-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
-  .award-flow li { padding-bottom: 0; }
-  .award-flow li:not(:last-child)::after { display: none; }
-}
-@media (max-width: 760px) {
-  .award-list { grid-template-columns: 1fr; gap: 12px; }
-  .award { --sticker: 72px; --gap: 16px; --name-max: 1.375rem; min-height: 0; padding: 16px; }
-  .award-brief .btn { flex: 1 0 100%; }  /* the text fills the row, so the button takes its own */
-}
-@media (max-width: 380px) {  /* very narrow phones: a smaller sticker leaves room for the name */
-  .award { --sticker: 52px; --gap: 12px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card, .btn { transition: none; }
-  .card:hover, .btn:active { transform: none; }
-  .workflow-anim { display: none; }
-}
+@media (prefers-reduced-motion: reduce) { .folder { transition: none; } }
