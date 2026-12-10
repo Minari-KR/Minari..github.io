@@ -31,5 +31,8 @@ for slug in re.findall(r"play: 'games/([\w-]+)/index\.html'", (site / "games.js"
         p = site / "games" / slug / f
         if not p.is_file() and not p.with_name(p.name + ".unityweb").is_file():  # .unityweb: gzip build
             bad.append(f"games.js: games/{slug}/{f} missing")
+for page in re.findall(r"play: '(works/[^']+)'", (site / "games.js").read_text(encoding="utf-8")):
+    if not (site / page).is_file():
+        bad.append(f"games.js: {page} missing")
 print("\n".join(bad) or "links ok")
 sys.exit(1 if bad else 0)

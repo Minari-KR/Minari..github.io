@@ -15,13 +15,8 @@
 <body>
   <div class="bg" aria-hidden="true"><span class="bg-circle"></span><span class="bg-slab"></span></div>
   <main class="app">
-    <header class="top">
-      <span class="mark" aria-hidden="true">M</span>
-      <span class="who">Minari Dev Game Site</span>
-    </header>
-
     <h1 class="hero">Built with AI</h1>
-    <p class="lead">AI를 활용하여 제작한 게임 모음집입니다.</p>
+    <p class="lead">AI를 활용하여 제작한 게임 및 작업물 모음집입니다.</p>
 
     <form class="search" role="search">
       <label class="field">
@@ -31,11 +26,13 @@
       <button class="go" type="submit" aria-label="찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
     </form>
 
-    <h2 class="section">My Games <span id="count" class="count"></span></h2>
+    <h2 class="section">My Games</h2>
     <ul class="grid" id="grid"></ul>
     <p class="empty" id="none" hidden>찾는 게임이 없어요.</p>
     <noscript><p class="empty">게임 목록을 보려면 JavaScript가 필요합니다.</p></noscript>
 
+    <h2 class="section works">My Works</h2>
+    <ul class="grid" id="works"></ul>
   </main>
 
   <dialog class="player game" id="game" aria-label="게임 플레이">

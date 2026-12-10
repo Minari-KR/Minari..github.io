@@ -18,14 +18,14 @@ function setFrame(src) {
   gameFrame.contentWindow.location.replace(new URL(src, location.href).href);
 }
 
-function openGame(title, src, landscape, closeAt) {
+function openGame({ title, play, landscape, wide, closeAt }) {
   prefetchStop.abort(); // give the whole connection to this game
   gameFrame.title = title;
   gameDialog.classList.toggle('land', !!landscape); // !!: toggle(x, undefined) would flip it // CSS asks portrait phones to rotate
   gameDialog.dataset.close = closeAt || 'tc';
-  gameDialog.style.setProperty('--ar', landscape ? '16 / 9' : '9 / 16'); // PC popup takes the game's shape (CSSOM is CSP-safe)
+  gameDialog.style.setProperty('--ar', landscape || wide ? '16 / 9' : '9 / 16'); // PC popup takes the game's shape (CSSOM is CSP-safe)
   gameDialog.showModal(); // before loading: Unity sizes its canvas at start, a hidden 0x0 frame would stay wrong
-  setFrame(src);
+  setFrame(play);
   history.pushState(null, '');
   backCloses = true;
 }
@@ -47,6 +47,9 @@ const ICONS = {
   run: '<path d="M13 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M4 17l5 1l.75 -1.5"/><path d="M15 21l0 -4l-4 -3l1 -6"/><path d="M7 12l0 -3l5 -1l3 3l3 1"/>',
   flame: '<path d="M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.621 -2.333 5.588c0 3.704 3.134 6.706 7 6.706s7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235"/>',
   bike: '<path d="M5 16m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M19 16m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M7.5 14h5l4 -4h-10.5m1.5 4l4 -4"/><path d="M13 6h2l1.5 3l2 4"/>',
+  cube: '<path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5"/><path d="M12 12l8 -4.5"/><path d="M12 12l0 9"/><path d="M12 12l-8 -4.5"/>',
+  film: '<path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/><path d="M8 4l0 16"/><path d="M16 4l0 16"/><path d="M4 8l4 0"/><path d="M4 16l4 0"/><path d="M4 12l16 0"/><path d="M16 8l4 0"/><path d="M16 16l4 0"/>',
+  sheet: '<path d="M4 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M14 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M4 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M14 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/>',
 };
 
 function el(tag, cls, text) {
@@ -58,11 +61,13 @@ function el(tag, cls, text) {
 
 function card(game) {
   const li = el('li', `card c-${game.color || 'sand'}`);
+  const verb = game.wide ? '보기' : '플레이'; // works are looked at, games are played
   const a = el('a', 'folder');
-  a.href = game.play || '#';
-  a.setAttribute('aria-label', `${game.title} 플레이`);
-  if (game.play) a.addEventListener('click', (e) => { e.preventDefault(); openGame(game.title, game.play, game.landscape, game.closeAt); });
-  else a.setAttribute('aria-disabled', 'true');
+  if (game.play) {
+    a.href = game.play;
+    a.setAttribute('aria-label', `${game.title} ${verb}`);
+    a.addEventListener('click', (e) => { e.preventDefault(); openGame(game); });
+  } else a.setAttribute('aria-disabled', 'true'); // no href: a click must not jump to the top of the page
 
   const icon = el('span', 'icon');
   icon.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[game.icon] || ''}</svg>`; // ICONS is ours, not user text
@@ -70,7 +75,7 @@ function card(game) {
   for (const line of game.meta || []) meta.append(el('span', '', line));
   if (!game.play) meta.append(el('span', 'soon', '준비 중'));
   const title = el('strong', 'title', game.title);
-  const play = el('span', 'play', game.play ? '플레이 ▶' : '');
+  const play = el('span', 'play', game.play ? `${verb} ▶` : '');
   a.append(el('span', 'tab'), icon, meta, title, play);
   li.append(a);
 
@@ -79,7 +84,7 @@ function card(game) {
 }
 
 grid.append(...window.GAMES.map(card));
-document.getElementById('count').textContent = window.GAMES.length;
+document.getElementById('works').append(...window.WORKS.map(card));
 
 // --- Search ---------------------------------------------------------------------------------------------------
 
@@ -99,7 +104,7 @@ q.addEventListener('input', () => {
 
 // Unity web builds cannot load from file:// — send the visitor to the published site.
 if (location.protocol === 'file:') {
-  const note = el('p', 'notice', '게임은 파일로 직접 열면 실행되지 않습니다. https://minari-kr.github.io/ 에서 열어 주세요.');
+  const note = el('p', 'notice', '게임과 3D 모델링은 파일로 직접 열면 실행되지 않습니다. https://minari-kr.github.io/ 에서 열어 주세요.');
   document.querySelector('main').prepend(note);
 }
 
@@ -115,8 +120,8 @@ async function prefetchBuilds() {
     for (const f of ['loader.js', 'framework.js', 'wasm', 'data']) { // uncompressed build names: games/<slug>/Build/<slug>.*
       try {
         const get = (name) => fetch(`games/${m[1]}/Build/${name}`, { signal: prefetchStop.signal, priority: 'low' });
-        let res = await get(`${m[1]}.${f}`);
-        if (res.status === 404 && f !== 'loader.js') res = await get(`${m[1]}.${f}.unityweb`); // gzip builds
+        let res = await get(`${m[1]}.${f}${f === 'loader.js' ? '' : '.unityweb'}`); // gzip builds
+        if (res.status === 404) res = await get(`${m[1]}.${f}`);
         const reader = res.body.getReader();
         while (!(await reader.read()).done); // read to the end so the browser caches it, without keeping it in memory
       } catch {

@@ -40,3 +40,10 @@ window.GAMES = [
     closeAt: 'tr',
   },
 ];
+
+// AI-made works that are not games, shown under the games. wide: 16:9 popup on PC, any direction on a phone.
+window.WORKS = [
+  { title: '3D 모델링', color: 'sand', icon: 'cube', wide: true, play: 'works/models/index.html', closeAt: 'tr' },
+  { title: 'Live 2D 애니메이션', color: 'lime', icon: 'film', wide: true, play: 'works/star-reader/index.html', closeAt: 'tl' },
+  { title: '스프라이트', color: 'purple', icon: 'sheet', wide: true, play: 'works/sprites/index.html', closeAt: 'tr' },
+];

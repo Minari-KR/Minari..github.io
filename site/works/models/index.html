@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>3D 모델링</title>
+  <link rel="stylesheet" href="../works.css">
+  <link rel="modulepreload" href="../../vendor/three/three.module.js">
+  <link rel="modulepreload" href="../../vendor/three/three.core.js">
+  <link rel="modulepreload" href="../../vendor/three/GLTFLoader.js">
+  <link rel="modulepreload" href="../../vendor/three/BufferGeometryUtils.js">
+  <link rel="modulepreload" href="../../vendor/three/SkeletonUtils.js">
+  <link rel="modulepreload" href="../../vendor/three/OrbitControls.js">
+  <link rel="preload" href="knight.glb" as="fetch" crossorigin>
+  <script type="module" src="viewer.js"></script>
+</head>
+<body class="models">
+  <header>
+    <h1>3D 모델링</h1>
+  </header>
+  <div class="stage">
+    <canvas aria-label="3D 캐릭터"></canvas>
+    <p class="name" aria-live="polite"></p>
+    <p class="hint">불러오는 중…</p>
+  </div>
+  <div class="pick" role="group" aria-label="캐릭터 고르기">
+    <button type="button" data-id="knight" aria-pressed="false"><img src="knight.webp" alt=""><span>기사</span></button>
+    <button type="button" data-id="wizard" aria-pressed="false"><img src="wizard.webp" alt=""><span>마법사</span></button>
+    <button type="button" data-id="archer" aria-pressed="false"><img src="archer.webp" alt=""><span>궁수</span></button>
+    <button type="button" data-id="berserker" aria-pressed="false"><img src="berserker.webp" alt=""><span>광전사</span></button>
+    <button type="button" data-id="oracle" aria-pressed="false"><img src="oracle.webp" alt=""><span>예언자</span></button>
+    <button type="button" data-id="samurai" aria-pressed="false"><img src="samurai.webp" alt=""><span>사무라이</span></button>
+    <button type="button" data-id="druid" aria-pressed="false"><img src="druid.webp" alt=""><span>드루이드</span></button>
+    <button type="button" data-id="necromancer" aria-pressed="false"><img src="necromancer.webp" alt=""><span>강령술사</span></button>
+    <button type="button" data-id="bard" aria-pressed="false"><img src="bard.webp" alt=""><span>음유시인</span></button>
+    <button type="button" data-id="assassin" aria-pressed="false"><img src="assassin.webp" alt=""><span>암살자</span></button>
+  </div>
+</body>
+</html>

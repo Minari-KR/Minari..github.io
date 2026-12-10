@@ -57,21 +57,9 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
   box-shadow: 18px 18px 0 var(--ink);
 }
 
-/* Header: logo square + site name on one centre line. */
-.top { display: flex; align-items: center; gap: var(--s3); }
-.mark {
-  display: grid; place-items: center; flex: none;
-  width: 48px; height: 48px;
-  background: var(--paper);
-  border: var(--line); border-radius: 12px;
-  box-shadow: 4px 4px 0 var(--ink);
-  font-weight: 900; font-size: 1.5rem; line-height: 1;
-}
-.who { font-weight: 800; font-size: 1rem; line-height: 1.2; }
-
 /* Hero: display line, then a short lead held to a readable measure. */
 .hero {
-  margin: var(--s7) 0 var(--s3);
+  margin: 0 0 var(--s3);
   font-size: var(--t-display); line-height: 1.05; font-weight: 900; letter-spacing: -0.03em;
   text-wrap: balance;
 }
@@ -100,19 +88,12 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 .go:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
 .go svg { width: 26px; height: 26px; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
 
-/* Section heading: title and count badge on one centre line; the gap below leaves room for the card tabs. */
+/* Section heading: the gap below leaves room for the card tabs. */
 .section {
-  display: flex; align-items: center; gap: var(--s2);
   margin: 0 0 calc(var(--s5) + var(--tab-h));
   font-size: var(--t-h2); font-weight: 800; line-height: 1.2; letter-spacing: -0.01em;
 }
-.count {
-  display: inline-grid; place-items: center;
-  min-width: 30px; height: 30px; padding: 0 var(--s2);
-  border: var(--line); border-radius: 999px;
-  font-size: var(--t-chip); font-weight: 800; line-height: 1; letter-spacing: 0;
-  font-variant-numeric: tabular-nums;
-}
+.section.works { margin-top: calc(var(--s7) + 9px); } /* 9px: the game cards' shadow */
 
 /* Folder cards: equal heights per row, icon + meta on top, title and 플레이 chip pinned to the bottom. */
 .grid {
@@ -177,23 +158,20 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 .folder:hover, .folder:focus-visible { transform: translate(-2px, -2px); box-shadow: 10px 11px 0 var(--ink); }
 .folder:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
 .folder:active { transform: translate(6px, 7px); box-shadow: 2px 2px 0 var(--ink); }
-.folder[aria-disabled="true"] { cursor: default; }
-.folder[aria-disabled="true"]:hover { transform: none; box-shadow: 8px 9px 0 var(--ink); }
+.folder[aria-disabled="true"] { pointer-events: none; }
 
 .empty, .notice { margin: var(--s5) 0 0; font-weight: 700; }
 .notice { padding: var(--s3) var(--s4); border: var(--line); border-radius: 12px; background: var(--sand); margin-bottom: var(--s5); }
 
 /* Phone: the panel becomes the screen (no outer frame, no background shapes). Same rhythm, smaller steps. */
 @media (max-width: 640px) {
-  :root { --t-h2: 1.375rem; --t-title: 1.125rem; --t-meta: 0.875rem; --t-chip: 0.8125rem; --card-pad: var(--s3); --tab-h: 22px; }
+  :root { --t-h2: 1.375rem; --t-title: 1.0625rem; --t-meta: 0.875rem; --t-chip: 0.8125rem; --card-pad: var(--s3); --tab-h: 22px; }
   body { background: var(--paper); }
   .bg { display: none; }
   .app {
     width: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none;
     padding: max(var(--s5), env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) var(--s7) max(20px, env(safe-area-inset-left));
   }
-  .mark { width: 44px; height: 44px; font-size: 1.375rem; }
-  .hero { margin-top: var(--s6); }
   .lead { margin-bottom: var(--s5); }
   .search { margin-bottom: 40px; }
   .field, .go { height: 52px; }
@@ -202,7 +180,7 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
   .folder { min-height: 164px; column-gap: var(--s2); box-shadow: 6px 7px 0 var(--ink); }
   .icon { width: 44px; height: 44px; border-radius: 8px; }
   .icon svg { width: 26px; height: 26px; }
-  .title { margin-top: var(--s4); }
+  .title { margin-top: var(--s4); letter-spacing: -0.02em; } /* "Live 2D 애니메이션" on one line at 390px */
   .play { margin-top: var(--s2); }
 }
 

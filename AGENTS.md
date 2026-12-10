@@ -15,8 +15,11 @@
 | `site/index.html` | 페이지 틀(제목, 검색칸, 카드 자리, 게임 팝업). CSP가 있어 인라인 스크립트·핸들러를 쓰지 않음 |
 | `site/style.css` | 네오 브루탈 디자인(레퍼런스 `D:\06_GPT_생성물\이미지\2026-12-01_DevGameSite_레퍼런스\ref.png`, 사용자가 준 Pinterest 핀): 크림 판, 검은 3~4px 테두리, 딱 떨어지는 검은 그림자, 색 탭 폴더 카드. PC는 노란 바탕 + 분홍 원 + 보라 사선 위에 판이 떠 있고, 640px 아래(휴대폰)는 판이 화면 전체 |
 | `site/app.js` | 카드 만들기(아이콘은 코드 안 선 그림), 게임 팝업(뒤로 가기는 팝업 닫기, 프레임 주소는 `location.replace`), 검색, PC에서 게임 파일 미리 받기 |
-| `site/games.js` | **게임 목록.** 게임을 넣고 빼고 고치는 곳은 여기 하나 |
+| `site/games.js` | **게임 목록**(`GAMES`)과 그 아래 **AI 작업물 목록**(`WORKS`, 게임 아님). 넣고 빼고 고치는 곳은 여기 하나 |
 | `site/games/<slug>/` | Unity 웹 빌드: `zzukzzuk-nyang`(쭉쭉냥, 세로), `nia-run`(니아런, 세로, 원본 `C:\Unity Project\ER_Runner`), `chicken-fire`(치킨 파이어, 가로, 원본 `D:\05_Archive\ChickenFire`), `magnus-rider`(매그너스 라이더, 가로, AI 상대 1인용, 원본 `D:\05_Archive\MagnusRider`) |
+| `site/works/` | `WORKS`가 여는 페이지: `models`(3D 캐릭터 10종, `viewer.js`), `sprites`(움직이는 WebP 10개), `star-reader`(별을 읽는 소녀 타이틀 화면, 원본 `D:\06_GPT_생성물\이미지\ComfyUI\2026-12-08_flat_한장\타이틀화면`). 앞의 둘은 `works.css`를 같이 씀 |
+| `site/vendor/three/` | three.js r187(MIT), 주석만 뺀 것(원본은 커밋 `7267427`), `models`만 씀. import가 바뀌면 `models/index.html`의 `modulepreload`도 맞춤 |
+| `tools/build-works.py` | `D:\06_GPT_생성물`의 원본에서 `works`의 GLB·썸네일·WebP를 만듦 |
 | `site/volume.js` | 게임 기본 볼륨 40%(값 `VOLUME` 하나) |
 | `site/ai-games/` | 예전 주소 `/ai-games/`를 첫 화면으로 넘김 |
 | `tools/add-game.py` | 빌드를 사이트에 넣는 도구(아래) |
@@ -42,5 +45,5 @@
 - 사용자에게 보이는 글은 쉬운 한국어로 씁니다.
 - 화면을 바꾸면 PC(1440)와 휴대폰(390) 너비 캡처를 레퍼런스와 나란히 봅니다. 휴대폰도 확인합니다(예전의 'PC만' 기준은 2026-12-01부터 바뀜).
 - `style.css`·`games.js`·`app.js` 주소 끝 `?v=`는 배포할 때 Actions가 붙입니다.
-- 파일을 직접 열면(`file://`) 게임이 실행되지 않습니다. 확인은 공개 주소나 로컬 웹 서버(`python -m http.server --directory site`)로 합니다.
+- 파일을 직접 열면(`file://`) 게임이 실행되지 않습니다. 확인은 공개 주소나 로컬 미리보기(`preview.bat` 두 번 누르기)로 합니다. `python -m http.server`는 이 PC에서 `.js`를 글자 파일로 보내 3D 뷰어가 안 뜹니다.
 - 이 저장소에서 역슬래시가 든 줄은 셸 heredoc이 아니라 Edit 도구로 고칩니다(`배운점.md`).
